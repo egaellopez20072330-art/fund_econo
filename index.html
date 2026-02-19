@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fundamentos Económicos | Conceptos (Web)</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#101a2f;
+      --card:#0f1a33;
+      --text:#eaf0ff;
+      --muted:#b8c1da;
+      --line:rgba(255,255,255,.12);
+      --accent:#6aa8ff;
+      --accent2:#70f1c5;
+      --warn:#ffd86a;
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(106,168,255,.22), transparent 55%),
+                  radial-gradient(1000px 600px at 80% 20%, rgba(112,241,197,.18), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+
+    a{color:inherit}
+    .layout{
+      display:grid;
+      grid-template-columns: 290px 1fr;
+      min-height:100vh;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      position: sticky;
+      top:0;
+      height:100vh;
+      padding:18px 16px;
+      border-right:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(16,26,47,.92), rgba(11,18,32,.92));
+      backdrop-filter: blur(10px);
+    }
+    .brand{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px 14px 12px;
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .brand h1{
+      font-size:16px;
+      margin:0 0 6px;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .nav{
+      margin-top:14px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:10px;
+      background: rgba(255,255,255,.02);
+    }
+    .nav .group-title{
+      margin:10px 8px 6px;
+      font-size:12px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+    .nav a{
+      display:block;
+      padding:10px 10px;
+      margin:4px 0;
+      border-radius:12px;
+      text-decoration:none;
+      color:var(--text);
+      border:1px solid transparent;
+    }
+    .nav a:hover{
+      background: rgba(106,168,255,.12);
+      border-color: rgba(106,168,255,.25);
+    }
+    .nav a.active{
+      background: rgba(112,241,197,.12);
+      border-color: rgba(112,241,197,.28);
+    }
+
+    .sidebar .hint{
+      margin-top:12px;
+      font-size:12px;
+      color:var(--muted);
+      padding:10px 12px;
+      border-radius: var(--radius);
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.02);
+    }
+
+    /* Main */
+    main{
+      padding:22px 22px 60px;
+    }
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .header .title h2{
+      margin:0;
+      font-size:22px;
+    }
+    .header .title p{
+      margin:6px 0 0;
+      color:var(--muted);
+      max-width:920px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(112,241,197,.15);
+    }
+
+    .section{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.02);
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      margin:14px 0;
+    }
+    .section h3{
+      margin:0 0 10px;
+      font-size:18px;
+    }
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:6px 0 0;
+    }
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.02);
+      color:var(--muted);
+    }
+    .pill strong{ color: var(--text); font-weight:600; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+      margin-top:14px;
+    }
+    .card{
+      grid-column: span 12;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.03);
+      padding:14px;
+    }
+    @media (min-width: 980px){
+      .card.col-6{ grid-column: span 6; }
+      .card.col-4{ grid-column: span 4; }
+      .card.col-8{ grid-column: span 8; }
+    }
+    .card h4{
+      margin:0 0 8px;
+      font-size:16px;
+    }
+    .card p{ margin:0; color:var(--muted); }
+
+    .compare{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (min-width:980px){
+      .compare{ grid-template-columns: 1fr 1fr; }
+    }
+    .panel{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+      background: rgba(16,26,47,.35);
+    }
+    .panel .panel-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .panel .panel-title span{
+      font-weight:700;
+    }
+    .tag{
+      font-size:12px;
+      padding:5px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--muted);
+      background: rgba(255,255,255,.02);
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius:12px;
+      margin-top:10px;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    th, td{
+      padding:10px 10px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      vertical-align:top;
+      font-size:13px;
+    }
+    th{
+      text-align:left;
+      color:var(--text);
+      background: rgba(255,255,255,.04);
+    }
+    td{ color:var(--muted); }
+    tr:last-child td{ border-bottom:none; }
+
+    .hl{
+      color: var(--text);
+      font-weight: 700;
+      border-bottom: 2px solid rgba(106,168,255,.35);
+    }
+
+    .media{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (min-width:980px){
+      .media{ grid-template-columns: 1fr 1fr; }
+    }
+    .ph{
+      width:100%;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius);
+      border:1px dashed rgba(255,255,255,.22);
+      background: rgba(255,255,255,.02);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      text-align:center;
+      padding:12px;
+    }
+    video, iframe{
+      width:100%;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background:#000;
+    }
+
+    .footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      border-top:1px solid var(--line);
+      padding-top:12px;
+    }
+
+    /* Responsive: stack sidebar */
+    @media (max-width: 900px){
+      .layout{ grid-template-columns: 1fr; }
+      .sidebar{ position:relative; height:auto; border-right:none; border-bottom:1px solid var(--line); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Fundamentos Económicos</h1>
+        <p>Actividad web (base). Conceptos seleccionados de I y II.</p>
+      </div>
+
+      <nav class="nav" id="nav">
+        <div class="group-title">Inicio</div>
+        <a href="#intro" class="active">0) Introducción</a>
+
+        <div class="group-title">Actividad I</div>
+        <a href="#problema">1) Problema (Ing vs Econ)</a>
+        <a href="#escasez">2) Escasez</a>
+        <a href="#problema-economico">3) Problema Económico</a>
+        <a href="#costo-oportunidad">4) Costo de oportunidad</a>
+
+        <div class="group-title">Actividad II</div>
+        <a href="#ciencia">1) Ciencia</a>
+        <a href="#ciencia-formal">2) Ciencia formal</a>
+        <a href="#ciencia-factica">3) Ciencia fáctica</a>
+
+        <div class="group-title">Multimedia</div>
+        <a href="#media">Imágenes y video</a>
+      </nav>
+
+      <div class="hint">
+        Tip: abre esto en Chrome/Edge. Si luego lo hacemos RA, esta misma estructura nos sirve para “ponerlo encima” de marcadores.
+      </div>
+    </aside>
+
+    <main>
+      <div class="header">
+        <div class="title">
+          <h2>Proyecto Web — Conceptos clave</h2>
+          <p>
+            Esta página presenta definiciones, objetivos, características e importancia de conceptos de economía y ciencia,
+            organizados como material de exposición y base para Realidad Aumentada después.
+          </p>
+        </div>
+        <div class="badge"><span class="dot"></span>Versión: Web base</div>
+      </div>
+
+      <!-- INTRO -->
+      <section class="section" id="intro">
+        <h3>0) Introducción</h3>
+        <p style="color:var(--muted); margin:0">
+          La economía analiza decisiones bajo escasez; la ciencia aporta métodos y criterios para construir conocimiento.
+          Aquí están los conceptos elegidos con una estructura uniforme para que se vea formal y “bien armado”.
+        </p>
+        <div class="meta">
+          <span class="pill"><strong>Materia:</strong> Fundamentos Económicos</span>
+          <span class="pill"><strong>Formato:</strong> Página web</span>
+          <span class="pill"><strong>Contenido:</strong> Texto + tablas + multimedia</span>
+        </div>
+      </section>
+
+      <!-- ACTIVIDAD I: PROBLEMA -->
+      <section class="section" id="problema">
+        <h3>1) Problema: Ingeniería vs Economía</h3>
+
+        <div class="compare">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Enfoque de <span class="hl">Ingeniería</span></span>
+              <span class="tag">Sistemas / Optimización</span>
+            </div>
+            <p style="margin:0;color:var(--muted)">
+              Un problema es una situación donde se requiere diseñar o mejorar un sistema para alcanzar un objetivo
+              (rendimiento, seguridad, costo, tiempo) usando modelos y restricciones.
+            </p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <span>Enfoque <span class="hl">Económico</span></span>
+              <span class="tag">Escasez / Elección</span>
+            </div>
+            <p style="margin:0;color:var(--muted)">
+              Un problema surge cuando existen necesidades ilimitadas, recursos limitados y por lo tanto se debe decidir
+              qué se elige y qué se sacrifica (trade-offs).
+            </p>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Objetivo</th>
+              <th>Características principales</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Entender cómo cambia el significado de “problema” según el enfoque.</td>
+              <td>
+                - En ingeniería: modelado, diseño, medición, optimización.<br/>
+                - En economía: escasez, elección, costos y beneficios, asignación.
+              </td>
+              <td>Ayuda a formular correctamente decisiones: no todo se resuelve “optimizando”; a veces falta recursos y hay que priorizar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ACTIVIDAD I: ESCASEZ -->
+      <section class="section" id="escasez">
+        <h3>2) Escasez</h3>
+        <div class="grid">
+          <div class="card col-8">
+            <h4>Definición</h4>
+            <p>
+              La <span class="hl">escasez</span> ocurre cuando los recursos disponibles (tiempo, dinero, materias primas, trabajo)
+              son <span class="hl">limitados</span> frente a necesidades y deseos <span class="hl">ilimitados</span>. Obliga a elegir.
+            </p>
+          </div>
+          <div class="card col-4">
+            <h4>Idea clave</h4>
+            <p>
+              Si hay escasez, entonces hay <span class="hl">elección</span> y, por lo tanto, <span class="hl">costo de oportunidad</span>.
+            </p>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Objetivo</th>
+              <th>Características principales</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Explicar por qué la economía existe como ciencia social.</td>
+              <td>
+                - Recursos finitos.<br/>
+                - Necesidades ilimitadas.<br/>
+                - Elecciones con consecuencias (trade-offs).<br/>
+                - Prioridades (qué, cómo, para quién).
+              </td>
+              <td>Es el punto de partida de la teoría económica: sin escasez, no habría problema económico.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ACTIVIDAD I: PROBLEMA ECONÓMICO -->
+      <section class="section" id="problema-economico">
+        <h3>3) Problema Económico</h3>
+        <p style="margin:0;color:var(--muted)">
+          El problema económico aparece porque hay escasez. La sociedad debe responder:
+          <span class="hl">qué producir</span>, <span class="hl">cómo producir</span> y <span class="hl">para quién producir</span>.
+        </p>
+
+        <div class="grid">
+          <div class="card col-4">
+            <h4>¿Qué producir?</h4>
+            <p>Elegir entre bienes/servicios posibles según necesidades, preferencias y recursos.</p>
+          </div>
+          <div class="card col-4">
+            <h4>¿Cómo producir?</h4>
+            <p>Elegir técnicas, tecnología y combinación de recursos (trabajo/capital).</p>
+          </div>
+          <div class="card col-4">
+            <h4>¿Para quién producir?</h4>
+            <p>Decidir distribución: ingreso, precios, políticas públicas, equidad.</p>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Objetivo</th>
+              <th>Características principales</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ordenar las decisiones básicas de cualquier economía.</td>
+              <td>
+                - Se resuelve con mercado, Estado o sistemas mixtos.<br/>
+                - Involucra eficiencia y equidad.<br/>
+                - Cambia según tecnología y recursos.
+              </td>
+              <td>Permite analizar sistemas económicos reales y justificar políticas públicas y decisiones empresariales.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ACTIVIDAD I: COSTO DE OPORTUNIDAD -->
+      <section class="section" id="costo-oportunidad">
+        <h3>4) Costo de oportunidad</h3>
+        <div class="grid">
+          <div class="card col-6">
+            <h4>Definición</h4>
+            <p>
+              El <span class="hl">costo de oportunidad</span> es el valor de la mejor alternativa que se deja de obtener
+              al tomar una decisión.
+            </p>
+          </div>
+          <div class="card col-6">
+            <h4>Ejemplo rápido</h4>
+            <p>
+              Si con $200 compras comida o recargas, y eliges comida, el costo de oportunidad es la recarga que ya no compraste.
+            </p>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Objetivo</th>
+              <th>Características principales</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Medir el “sacrificio” real detrás de cada elección.</td>
+              <td>
+                - Siempre existe con escasez.<br/>
+                - No es “gasto”; es renuncia a alternativa.<br/>
+                - Aplica a tiempo, dinero, recursos y políticas.
+              </td>
+              <td>Ayuda a decidir mejor: comparar alternativas por lo que realmente se pierde al elegir.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ACTIVIDAD II: CIENCIA -->
+      <section class="section" id="ciencia">
+        <h3>II-1) Ciencia</h3>
+        <p style="margin:0;color:var(--muted)">
+          La <span class="hl">ciencia</span> es un sistema organizado de conocimiento que busca explicar fenómenos
+          mediante métodos verificables (observación, lógica, experimentación cuando aplica).
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Objetivo</th>
+              <th>Características principales</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Generar conocimiento confiable para explicar, predecir y resolver problemas.</td>
+              <td>
+                - Método sistemático.<br/>
+                - Evidencia y razonamiento.<br/>
+                - Verificable y criticable.
+              </td>
+              <td>Base para tecnología, políticas, y toma de decisiones informadas (incluida la economía).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ACTIVIDAD II: CIENCIA FORMAL -->
+      <section class="section" id="ciencia-formal">
+        <h3>II-2) Ciencia formal</h3>
+        <p style="margin:0;color:var(--muted)">
+          Estudia sistemas abstractos (lógica, matemáticas). Trabaja con demostración y coherencia interna,
+          no depende directamente de observación empírica.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Objetivo</th>
+              <th>Características principales</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Construir estructuras lógicas y modelos consistentes.</td>
+              <td>
+                - Lenguaje simbólico.<br/>
+                - Axiomas y teoremas.<br/>
+                - Prueba/demostración.
+              </td>
+              <td>Soporta modelos económicos (funciones, optimización, estadística, teoría de juegos).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ACTIVIDAD II: CIENCIA FÁCTICA -->
+      <section class="section" id="ciencia-factica">
+        <h3>II-3) Ciencia fáctica</h3>
+        <p style="margin:0;color:var(--muted)">
+          Estudia hechos del mundo real (naturales o sociales). Usa observación, medición y contraste con evidencia.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Objetivo</th>
+              <th>Características principales</th>
+              <th>Importancia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Explicar fenómenos reales con evidencia empírica.</td>
+              <td>
+                - Observación y medición.<br/>
+                - Hipótesis contrastables.<br/>
+                - Resultados revisables.
+              </td>
+              <td>La economía (como ciencia social) usa datos reales: inflación, empleo, consumo, desigualdad, etc.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- MULTIMEDIA -->
+      <section class="section" id="media">
+        <h3>Multimedia (imágenes y video)</h3>
+
+       <div class="media">
+  <div>
+
+    <img src="assets/qrRA.png" alt="Imagen del proyecto"
+         style="width:100%; border-radius:16px;">
+
+  </div>
+</div>
+
+          <div>
+            <!-- Opción A: video local -->
+	    <!--
+            <video controls>
+              <source src="assets/video.mp4" type="video/mp4" />
+              Tu navegador no soporta video HTML5.
+            </video>
+	    -->
+
+            <!-- Opción B: YouTube (descomenta y pega tu link embed) -->
+
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/WassdD9h77o?si=Pfm5JC1zd7seBJzX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Resalta menú según scroll (para que se vea pro)
+    const links = Array.from(document.querySelectorAll('#nav a'));
+    const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visible) return;
+
+      links.forEach(a => a.classList.remove('active'));
+      const id = '#' + visible.target.id;
+      const active = links.find(a => a.getAttribute('href') === id);
+      if (active) active.classList.add('active');
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.2, 0.3, 0.4] });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+</body>
+</html>
